@@ -14,7 +14,7 @@
 		<button class="btn btn--primary" type="submit">Rechercher</button>
 	</div>
 
-	<details class="search__advanced"<%= (auteur || anneeMin !== null || anneeMax !== null) ? ' open' : '' %>>
+	<details class="search__advanced"<%= (auteur || disponible || anneeMin !== null || anneeMax !== null) ? ' open' : '' %>>
 		<summary>Recherche avancée</summary>
 		<div class="search__advanced-body">
 			<div class="field">
@@ -28,6 +28,12 @@
 					<span class="range__sep">–</span>
 					<input type="number" id="anneeMax" placeholder="À" name="anneeMax" value="<%= anneeMax ?? '' %>" />
 				</div>
+			</div>
+			<div class="field">
+				<label for="disponible">
+					<input type="checkbox" id="disponible" name="disponible" value="1" <%= disponible ? 'checked' : '' %> />
+					Disponible uniquement
+				</label>
 			</div>
 		</div>
 	</details>

@@ -22,6 +22,7 @@ app.get("/liste", async (req, res) => {
 		const auteur = (req.query.auteur || "").trim();
 		const anneeMin = parseEntier(req.query.anneeMin);
 		const anneeMax = parseEntier(req.query.anneeMax);
+		const disponible = req.query.disponible === "1";
 		let sql = "SELECT * FROM ouvrages WHERE 1=1";
 		const params = [];
 
@@ -45,6 +46,10 @@ app.get("/liste", async (req, res) => {
 			params.push(anneeMax);
 		}
 
+		if (disponible) {
+			sql += " AND disponible = 1";
+		}
+
 		const [rows] = await db.execute(sql, params);
 		res.render("liste", {
 			ouvrages: rows,
@@ -52,6 +57,7 @@ app.get("/liste", async (req, res) => {
 			auteur,
 			anneeMin,
 			anneeMax,
+			disponible,
 		});
 	} catch (error) {
 		console.error(error);
