@@ -63,6 +63,28 @@ app.get("/ajouter", (req, res) => {
 	res.render("ajouter");
 });
 
+app.get("/modifier/:id", async (req, res) => {
+	try {
+		const id = parseEntier(req.params.id);
+
+		if (id === null) {
+			return res.status(400).send("ID invalide.");
+		}
+
+		const [rows] = await db.execute("SELECT * FROM ouvrages WHERE id = ?", [
+			id,
+		]);
+
+		if (rows.length === 0) {
+			return res.status(404).send("Ouvrage non trouvé.");
+		}
+		res.render("modifier", { ouvrage: rows[0] });
+	} catch (error) {
+		console.error(error);
+		res.status(500).send("Erreur lors de la récupération de l'ouvrage.");
+	}
+});
+
 app.get("/fiche/:id", async (req, res) => {
 	try {
 		const id = parseEntier(req.params.id);
@@ -106,6 +128,40 @@ app.post("/ajouter", async (req, res) => {
 	} catch (error) {
 		console.error(error);
 		res.status(500).send("Erreur lors de l'ajout de l'ouvrage.");
+	}
+});
+
+app.post("/modifier/:id", async (req, res) => {
+	try {
+		const id = parseEntier(req.params.id);
+
+		if (id === null) {
+			return res.status(400).send("ID invalide.");
+		}
+
+		const titre = (req.body.titre || "").trim();
+		const auteur = (req.body.auteur || "").trim();
+		const annee = parseEntier(req.body.annee);
+		const disponible = req.body.disponible === "on" ? 1 : 0;
+
+		if (!titre || !auteur || annee === null) {
+			return res
+				.status(400)
+				.send("Veuillez remplir tous les champs correctement.");
+		}
+
+		const [result] = await db.execute(
+			"UPDATE ouvrages SET titre = ?, auteur = ?, annee = ?, disponible = ? WHERE id = ?",
+			[titre, auteur, annee, disponible, id],
+		);
+
+		if (result.affectedRows === 0) {
+			return res.status(404).send("Ouvrage non trouvé.");
+		}
+		res.redirect(`/fiche/${id}`);
+	} catch (error) {
+		console.error(error);
+		res.status(500).send("Erreur lors de la mise à jour de l'ouvrage.");
 	}
 });
 

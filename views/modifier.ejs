@@ -1,0 +1,37 @@
+<%- include('partials/head', { titrePage: "Modifier l'ouvrage", page: '' }) %>
+
+<section class="hero hero--tight">
+	<h1>Modifier un ouvrage</h1>
+	<p class="lede">Mettre a jour les informations du livre pour l'enregistrer dans le catalogue.</p>
+</section>
+
+<form class="form card" action="/modifier/<%= ouvrage.id %>" method="POST">
+	<div class="form__grid">
+		<div class="field field--full">
+			<label for="titre">Titre</label>
+			<input type="text" name="titre" id="titre" placeholder="Ex. Les Misérables" value="<%= ouvrage.titre %>" required />
+		</div>
+		<div class="field">
+			<label for="auteur">Auteur</label>
+			<input type="text" name="auteur" id="auteur" placeholder="Ex. Victor Hugo" value="<%= ouvrage.auteur %>" required />
+		</div>
+		<div class="field">
+			<label for="annee">Année de publication</label>
+			<input type="number" name="annee" id="annee" placeholder="Ex. 1862" value="<%= ouvrage.annee %>" required />
+		</div>
+	</div>
+
+	<label class="switch" for="disponible">
+		<input type="checkbox" name="disponible" id="disponible" <%= ouvrage.disponible ? "checked" : "" %> />
+		<span>
+			<strong>Disponible</strong>
+		</span>
+	</label>
+
+	<div class="form__actions">
+		<a class="btn btn--ghost" href="/liste">Annuler</a>
+		<button class="btn btn--primary" type="submit">Enregistrer les modifications</button>
+	</div>
+</form>
+
+<%- include('partials/footer') %>
