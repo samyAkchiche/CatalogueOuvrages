@@ -30,22 +30,23 @@
 					</span>
 				</dd>
 			</div>
-			<div>
-				<a class="btn btn--ghost" href="/modifier/<%= ouvrage.id %>">Modifier</a>
-				<% if (ouvrage.disponible) { %>
-					<form action="/emprunter/<%= ouvrage.id %>" method="POST">
-					<button class="btn btn--ghost" type="submit">Emprunter</button>
-					</form>
-				<% } else { %>
-					<form action="/rendu/<%= ouvrage.id %>" method="POST">
-					<button class="btn btn--ghost" type="submit">Rendre</button>
-					</form>
-				<% } %>
-				<form action="/supprimer/<%= ouvrage.id %>" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet ouvrage ?');">
-					<button class="btn btn--ghost" type="submit">Supprimer</button>
-				</form>
-			</div>
 		</dl>
+
+		<div class="fiche__actions">
+			<a class="btn btn--ghost" href="/modifier/<%= ouvrage.id %>">Modifier</a>
+			<% if (ouvrage.disponible) { %>
+				<form action="/emprunter/<%= ouvrage.id %>" method="POST">
+					<button class="btn btn--ghost" type="submit">Emprunter</button>
+				</form>
+			<% } else { %>
+				<form action="/rendu/<%= ouvrage.id %>" method="POST">
+					<button class="btn btn--ghost" type="submit">Rendre</button>
+				</form>
+			<% } %>
+			<form action="/supprimer/<%= ouvrage.id %>" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet ouvrage ?');">
+				<button class="btn btn--danger" type="submit">Supprimer</button>
+			</form>
+		</div>
 	</div>
 </article>
 
