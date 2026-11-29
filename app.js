@@ -218,6 +218,25 @@ app.post("/rendu/:id", async (req, res) => {
 	}
 });
 
+app.post("/supprimer/:id", async (req, res) => {
+	try {
+		const id = parseEntier(req.params.id);
+
+		if (id === null) {
+			return res.status(400).send("ID invalide.");
+		}
+		const [result] = await db.execute("DELETE FROM ouvrages WHERE id = ?", [id]);
+
+		if (result.affectedRows === 0) {
+			return res.status(404).send("Ouvrage non trouvé.");
+		}
+		res.redirect("/liste");
+	} catch (error) {
+		console.error(error);
+		res.status(500).send("Erreur lors de la suppression de l'ouvrage.");
+	}
+});
+
 app.listen(3000, () => {
 	console.log("Server is running on port 3000");
 });
