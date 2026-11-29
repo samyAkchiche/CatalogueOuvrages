@@ -32,6 +32,15 @@
 			</div>
 			<div>
 				<a class="btn btn--ghost" href="/modifier/<%= ouvrage.id %>">Modifier</a>
+				<% if (ouvrage.disponible) { %>
+					<form action="/emprunter/<%= ouvrage.id %>" method="POST">
+					<button class="btn btn--ghost" type="submit">Emprunter</button>
+					</form>
+				<% } else { %>
+					<form action="/rendu/<%= ouvrage.id %>" method="POST">
+					<button class="btn btn--ghost" type="submit">Rendre</button>
+					</form>
+				<% } %>
 			</div>
 		</dl>
 	</div>

@@ -165,6 +165,53 @@ app.post("/modifier/:id", async (req, res) => {
 	}
 });
 
+app.post("/emprunter/:id", async (req, res) => {
+	try {
+		const id = parseEntier(req.params.id);
+
+		if (id === null) {
+			return res.status(400).send("ID invalide.");
+		}
+
+		const [result] = await db.execute(
+			"UPDATE ouvrages SET disponible = 0 WHERE id = ? AND disponible = 1",
+			[id],
+		);
+
+		if (result.affectedRows === 0) {
+			return res.status(409).send("Ouvrage déjà emprunté ou non trouvé.");
+		}
+		res.redirect(`/fiche/${id}`);
+	} catch (error) {
+		console.error(error);
+		res.status(500).send("Erreur lors de la mise à jour de l'ouvrage.");
+	}
+});
+
+app.post("/rendu/:id", async (req, res) => {
+	try {
+		const id = parseEntier(req.params.id);
+
+		if (id === null) {
+			return res.status(400).send("ID invalide.");
+		}
+		const [result] = await db.execute(
+			"UPDATE ouvrages SET disponible = 1 WHERE id = ? AND disponible = 0",
+			[id],
+		);
+
+		if (result.affectedRows === 0) {
+			return res
+				.status(409)
+				.send("Ouvrage déjà disponible ou non trouvé.");
+		}
+		res.redirect(`/fiche/${id}`);
+	} catch (error) {
+		console.error(error);
+		res.status(500).send("Erreur lors de la mise à jour de l'ouvrage.");
+	}
+});
+
 app.listen(3000, () => {
 	console.log("Server is running on port 3000");
 });
