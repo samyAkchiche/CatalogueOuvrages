@@ -1,6 +1,8 @@
 # CatalogueOuvrages
  
 Application web de gestion d'un **catalogue de livres avec suivi de disponibilité** : consulter, rechercher, ajouter, modifier, emprunter, rendre et supprimer des ouvrages. Interface rendue côté serveur (EJS), thème papier/encre responsive, sans framework front ni dépendance réseau.
+
+![App Screenshot](screenShot.png)
  
 ## Objectif du projet
  
